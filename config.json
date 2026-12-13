@@ -1,0 +1,22 @@
+{
+  "serveur_ntfy": "https://ntfy.sh",
+  "soir": true,
+  "matin": true,
+  "heure_soir": 19,
+  "heure_matin": 6,
+  "seuil_spot": 40,
+  "si_rien_a_surfer": "ricochets",
+  "phrase_lac": "Prépare les ricochets, c’est un lac",
+  "spots": [],
+  "alertes_speciales": [
+    {
+      "nom": "Houle d’Ouest au Prado",
+      "spot": "Le Prado",
+      "houle_de": 240,
+      "houle_a": 330,
+      "taille_min": 0.4,
+      "noeuds_max": 25,
+      "actif": true
+    }
+  ]
+}

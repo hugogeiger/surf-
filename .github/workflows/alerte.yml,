@@ -1,0 +1,29 @@
+name: Alertes surf (soir et matin)
+
+on:
+  schedule:
+    # Toutes les heures : le programme ne s’active qu’à l’heure du soir et à l’heure du matin choisies dans config.json (heure de Paris)
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      moment:
+        description: "Tester quelle alerte ?"
+        type: choice
+        options:
+          - soir
+          - matin
+        default: soir
+
+jobs:
+  alerte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node notify.mjs
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          APP_URL: ${{ vars.APP_URL }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.moment || '' }}
